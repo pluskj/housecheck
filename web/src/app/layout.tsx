@@ -18,10 +18,14 @@ export const metadata: Metadata = {
     siteName: "부동산체크",
   },
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION || undefined,
-    other: process.env.NEXT_PUBLIC_NAVER_VERIFICATION
-      ? { "naver-site-verification": process.env.NEXT_PUBLIC_NAVER_VERIFICATION }
-      : undefined,
+    google:
+      process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION ||
+      "2XiZVIMaTlvqy2yl8ekmTR9_Ja0qOdhzS90-oYXXeqA",
+    other: {
+      "naver-site-verification":
+        process.env.NEXT_PUBLIC_NAVER_VERIFICATION ||
+        "d8cc9d1bfcc72bb4de386d9396032eae092c503f",
+    },
   },
 };
 
