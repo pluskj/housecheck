@@ -8,6 +8,7 @@ import {
   calcBuyBrokerage,
   formatKRW,
   SITE_URL,
+  CURRENT_YEAR,
 } from "@/lib/house";
 import { TaxAndBrokerageCalculator } from "@/components/HouseCalculators";
 import { AdSlot } from "@/components/AdSlot";
@@ -25,7 +26,7 @@ export async function generateMetadata({
   const info = BUY_PRICES.find((p) => p.slug === price);
   if (!info) return {};
   return {
-    title: `2026 ${info.label} 아파트 매매 취득세 · 복비(중개보수) 계산`,
+    title: `${CURRENT_YEAR} ${info.label} 아파트 매매 취득세 · 복비(중개보수) 계산`,
     description: `${info.label} 주택 매매 시 1주택(85㎡ 이하/초과) 취득세와 법정 중개보수 상한액을 한눈에 확인하세요.`,
     alternates: { canonical: `${SITE_URL}/price/${price}/` },
   };
@@ -53,7 +54,7 @@ export default async function PricePage({
 
       <header className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 space-y-4">
         <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
-          2026 {info.label} 아파트 매매 취득세 · 중개보수(복비)
+          {CURRENT_YEAR} {info.label} 아파트 매매 취득세 · 중개보수(복비)
         </h1>
         <div className="grid gap-3 sm:grid-cols-3">
           <div className="rounded-2xl bg-indigo-50 p-4">

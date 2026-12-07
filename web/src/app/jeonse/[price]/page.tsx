@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { JEONSE_PRICES, calcJeonseBrokerage, formatKRW, SITE_URL } from "@/lib/house";
+import { JEONSE_PRICES, calcJeonseBrokerage, formatKRW, SITE_URL, CURRENT_YEAR } from "@/lib/house";
 import { JeonseSafetyChecker, TaxAndBrokerageCalculator } from "@/components/HouseCalculators";
 import { AdSlot } from "@/components/AdSlot";
 
@@ -19,7 +19,7 @@ export async function generateMetadata({
   const info = JEONSE_PRICES.find((p) => p.slug === price);
   if (!info) return {};
   return {
-    title: `2026 ${info.label} 전세 복비(중개보수) & 깡통전세 안전 매매가`,
+    title: `${CURRENT_YEAR} ${info.label} 전세 복비(중개보수) & 깡통전세 안전 매매가`,
     description: `${info.label} 전세 계약 시 법정 중개보수 상한과 전세가율 70% 기준 안전한 최소 매매시세를 확인하세요.`,
     alternates: { canonical: `${SITE_URL}/jeonse/${price}/` },
   };
@@ -46,7 +46,7 @@ export default async function JeonsePricePage({
 
       <header className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 space-y-4">
         <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
-          2026 {info.label} 전세 중개보수(복비) & 안전 매매가 기준
+          {CURRENT_YEAR} {info.label} 전세 중개보수(복비) & 안전 매매가 기준
         </h1>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-2xl bg-indigo-50 p-4">

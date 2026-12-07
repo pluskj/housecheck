@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { SITE_URL } from "@/lib/house";
+import { SITE_URL, CURRENT_YEAR } from "@/lib/house";
 
 export const metadata: Metadata = {
   title: "서비스 소개",
@@ -19,7 +19,7 @@ export default function AboutPage() {
         <h1 className="text-2xl font-extrabold text-slate-900">부동산체크(HouseCheck) 소개</h1>
         <p>
           부동산체크는 아파트 청약 가점(84점 만점), 전세사기 예방을 위한 전세가율 안전진단,
-          2026 주택 매매 취득세 및 법정 중개보수(복비)를 누구나 로그인 없이 즉시 계산할 수 있는
+          {CURRENT_YEAR} 주택 매매 취득세 및 법정 중개보수(복비)를 누구나 로그인 없이 즉시 계산할 수 있는
           무료 부동산 유틸리티 서비스입니다.
         </p>
       </div>

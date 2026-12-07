@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Building } from "lucide-react";
-import { SITE_URL } from "@/lib/house";
+import { SITE_URL, CURRENT_YEAR } from "@/lib/house";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "부동산체크 — 2026 청약가점·전세안전진단·취득세·복비 통합 계산기",
+    default: `부동산체크 — ${CURRENT_YEAR} 청약가점·전세안전진단·취득세·복비 통합 계산기`,
     template: "%s | 부동산체크",
   },
-  description:
-    "아파트 청약 가점 계산기(84점 만점), 깡통전세 위험도 진단기, 2026 주택 취득세 및 중개보수(복비) 법정 상한을 로그인 없이 10초 만에 계산하세요.",
+  description: `아파트 청약 가점 계산기(84점 만점), 깡통전세 위험도 진단기, ${CURRENT_YEAR} 주택 취득세 및 중개보수(복비) 법정 상한을 로그인 없이 10초 만에 계산하세요.`,
   openGraph: {
     type: "website",
     locale: "ko_KR",
@@ -55,7 +54,7 @@ export default function RootLayout({
               </span>
               <span className="text-lg">부동산체크</span>
               <span className="hidden rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-700 sm:inline-block">
-                2026
+                {CURRENT_YEAR}
               </span>
             </Link>
 
